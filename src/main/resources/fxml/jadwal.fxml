@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.studiobooking.controller.JadwalController"
+      spacing="20">
+    <padding><Insets bottom="8"/></padding>
+
+    <Label text="Jadwal Booking" styleClass="label-title"/>
+
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <VBox spacing="6">
+            <Label text="Filter Studio" styleClass="label-secondary"/>
+            <ComboBox fx:id="cmbFilterStudio" promptText="Semua Studio" onAction="#handleFilter"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Filter Tanggal" styleClass="label-secondary"/>
+            <DatePicker fx:id="dpFilterTanggal" onAction="#handleFilter"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text=" " styleClass="label-secondary"/>
+            <Button text="Reset Filter" onAction="#handleResetFilter" styleClass="btn-secondary"/>
+        </VBox>
+    </HBox>
+
+    <VBox styleClass="section-card" spacing="0" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tblJadwal" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNo" text="No" prefWidth="50" resizable="false"/>
+                <TableColumn fx:id="colCustomer" text="Nama Customer" prefWidth="140"/>
+                <TableColumn fx:id="colStudio" text="Studio" prefWidth="120"/>
+                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="100"/>
+                <TableColumn fx:id="colJamMulai" text="Jam Mulai" prefWidth="80"/>
+                <TableColumn fx:id="colJamSelesai" text="Jam Selesai" prefWidth="80"/>
+                <TableColumn fx:id="colDurasi" text="Durasi" prefWidth="70"/>
+                <TableColumn fx:id="colTotalBiaya" text="Total Biaya" prefWidth="120"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="140" resizable="false"/>
+            </columns>
+            <placeholder>
+                <Label text="Belum ada data booking" styleClass="placeholder-label"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

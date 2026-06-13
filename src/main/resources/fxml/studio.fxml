@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.studiobooking.controller.StudioController"
+      spacing="20">
+    <padding><Insets bottom="8"/></padding>
+
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="Kelola Data Studio" styleClass="label-title" HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtSearch" promptText="Cari studio..." styleClass="search-field" onKeyReleased="#handleSearch"/>
+        <Button fx:id="btnTambah" text="+ Tambah Studio" styleClass="btn-primary" onAction="#handleTambah"/>
+    </HBox>
+
+    <VBox styleClass="section-card" spacing="0" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tblStudio" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNo" text="No" prefWidth="50" resizable="false"/>
+                <TableColumn fx:id="colNama" text="Nama Studio" prefWidth="180"/>
+                <TableColumn fx:id="colDeskripsi" text="Deskripsi" prefWidth="250"/>
+                <TableColumn fx:id="colTarif" text="Tarif per Jam" prefWidth="130"/>
+                <TableColumn fx:id="colAksi" text="Aksi" prefWidth="160" resizable="false"/>
+            </columns>
+            <placeholder>
+                <Label text="Belum ada data studio" styleClass="placeholder-label"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

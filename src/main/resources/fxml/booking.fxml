@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.studiobooking.controller.BookingController"
+      spacing="20">
+    <padding><Insets bottom="8"/></padding>
+
+    <Label text="Booking Studio" styleClass="label-title"/>
+
+    <VBox styleClass="form-card" spacing="18" maxWidth="600">
+        <VBox spacing="6">
+            <Label text="Nama Customer" styleClass="label-secondary"/>
+            <TextField fx:id="txtCustomer" promptText="Masukkan nama pelanggan"/>
+            <Label fx:id="lblCustomerError" text="" styleClass="label-error" visible="false" managed="false"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Pilih Studio" styleClass="label-secondary"/>
+            <ComboBox fx:id="cmbStudio" promptText="Pilih studio" maxWidth="Infinity"/>
+            <Label fx:id="lblTarif" text="Tarif: -" styleClass="label-tarif"/>
+            <Label fx:id="lblStudioError" text="" styleClass="label-error" visible="false" managed="false"/>
+        </VBox>
+
+        <HBox spacing="16">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Tanggal Booking" styleClass="label-secondary"/>
+                <DatePicker fx:id="dpTanggal" maxWidth="Infinity"/>
+                <Label fx:id="lblTanggalError" text="" styleClass="label-error" visible="false" managed="false"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Jam Mulai" styleClass="label-secondary"/>
+                <ComboBox fx:id="cmbJamMulai" promptText="Pilih jam" maxWidth="Infinity"/>
+                <Label fx:id="lblJamMulaiError" text="" styleClass="label-error" visible="false" managed="false"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="16">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Durasi (jam)" styleClass="label-secondary"/>
+                <ComboBox fx:id="cmbDurasi" promptText="Pilih durasi" maxWidth="Infinity"/>
+                <Label fx:id="lblDurasiError" text="" styleClass="label-error" visible="false" managed="false"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Jam Selesai" styleClass="label-secondary"/>
+                <TextField fx:id="txtJamSelesai" editable="false" styleClass="text-field" style="-fx-background-color: #F8FAFC; -fx-text-fill: #64748B;"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="6">
+            <Label text="Total Biaya" styleClass="label-secondary"/>
+            <TextField fx:id="txtTotalBiaya" editable="false" style="-fx-background-color: #F8FAFC; -fx-text-fill: #0F172A; -fx-font-weight: 600;"/>
+        </VBox>
+
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <padding><Insets top="4"/></padding>
+            <Button fx:id="btnBatal" text="Batal" styleClass="btn-secondary" onAction="#handleBatal"/>
+            <Button fx:id="btnSimpan" text="Simpan Booking" styleClass="btn-primary" onAction="#handleSimpan"/>
+        </HBox>
+    </VBox>
+</VBox>

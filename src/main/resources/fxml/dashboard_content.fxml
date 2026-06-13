@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.studiobooking.controller.DashboardContentController"
+      spacing="24">
+    <padding><Insets bottom="8"/></padding>
+
+    <Label text="Dashboard" styleClass="label-title"/>
+
+    <HBox spacing="16">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+            <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+            <Label fx:id="lblStudioCount" text="0" styleClass="card-number"/>
+            <Label text="Studio Aktif" styleClass="card-label"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+            <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+            <Label fx:id="lblBookingTodayCount" text="0" styleClass="card-number"/>
+            <Label text="Booking Hari Ini" styleClass="card-label"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+            <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+            <Label fx:id="lblOnBookingCount" text="0" styleClass="card-number"/>
+            <Label text="On Booking" styleClass="card-label"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+            <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+            <Label fx:id="lblPendapatan" text="Rp 0" styleClass="card-number"/>
+            <Label text="Total Pendapatan" styleClass="card-label"/>
+        </VBox>
+    </HBox>
+
+    <VBox styleClass="section-card" spacing="16" VBox.vgrow="ALWAYS">
+        <Label text="Booking Terbaru" styleClass="label-section"/>
+        <TableView fx:id="tblBookingTerbaru" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNo" text="No" prefWidth="50" resizable="false"/>
+                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
+                <TableColumn fx:id="colStudio" text="Studio" prefWidth="120"/>
+                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="100"/>
+                <TableColumn fx:id="colJam" text="Jam" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="140" resizable="false"/>
+            </columns>
+            <placeholder>
+                <Label text="Belum ada data booking" styleClass="placeholder-label"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>
