@@ -21,8 +21,6 @@ public class DashboardController {
     @FXML private Label menuDashboard;
     @FXML private Label menuStudio;
     @FXML private Label menuBooking;
-    @FXML private Label menuJadwal;
-    @FXML private Label menuStatus;
     @FXML private Label menuLogout;
 
     @FXML
@@ -31,6 +29,7 @@ public class DashboardController {
             lblUserName.setText(Main.getCurrentUser().getFullName());
         }
         addUserIcon();
+        setupUserBoxClick();
         handleMenuDashboard();
     }
 
@@ -43,6 +42,20 @@ public class DashboardController {
         StackPane iconPane = new StackPane(icon);
         iconPane.setPrefSize(28, 28);
         userBox.getChildren().add(0, iconPane);
+    }
+
+    private void setupUserBoxClick() {
+        userBox.setStyle("-fx-cursor: hand;");
+        userBox.setOnMouseClicked(e -> handleEditProfile());
+    }
+
+    private void handleEditProfile() {
+        ProfileController.showProfileDialog(() -> {
+            // Callback: update nama user di sidebar setelah profile diubah
+            if (Main.getCurrentUser() != null) {
+                lblUserName.setText(Main.getCurrentUser().getFullName());
+            }
+        });
     }
 
     @FXML
@@ -64,18 +77,6 @@ public class DashboardController {
     }
 
     @FXML
-    private void handleMenuJadwal() {
-        setActiveMenu(menuJadwal);
-        loadContent("/fxml/jadwal.fxml");
-    }
-
-    @FXML
-    private void handleMenuStatus() {
-        setActiveMenu(menuStatus);
-        loadContent("/fxml/status.fxml");
-    }
-
-    @FXML
     private void handleLogout() {
         Main.setCurrentUser(null);
         try {
@@ -86,7 +87,7 @@ public class DashboardController {
     }
 
     private void setActiveMenu(Label active) {
-        Label[] menus = {menuDashboard, menuStudio, menuBooking, menuJadwal, menuStatus};
+        Label[] menus = {menuDashboard, menuStudio, menuBooking};
         for (Label menu : menus) {
             menu.getStyleClass().removeAll("sidebar-menu-item-active");
             if (!menu.getStyleClass().contains("sidebar-menu-item")) {

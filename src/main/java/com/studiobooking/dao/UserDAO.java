@@ -61,6 +61,64 @@ public class UserDAO {
         return false;
     }
 
+    public boolean existsByUsernameExcludeId(String username, int id) {
+        String sql = "SELECT COUNT(*) FROM user WHERE BINARY username = ? AND id != ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, username);
+            stmt.setInt(2, id);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mengecek username unik: " + e.getMessage(), e);
+        }
+        return false;
+    }
+
+    public void update(User user) {
+        String sql = "UPDATE user SET full_name = ?, username = ?, updated_at = NOW() WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, user.getFullName());
+            stmt.setString(2, user.getUsername());
+            stmt.setInt(3, user.getId());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal memperbarui profil user: " + e.getMessage(), e);
+        }
+    }
+
+    public void updatePassword(int id, String newPassword) {
+        String sql = "UPDATE user SET password = ?, updated_at = NOW() WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, newPassword);
+            stmt.setInt(2, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal memperbarui password user: " + e.getMessage(), e);
+        }
+    }
+
+    public boolean verifyPassword(int id, String password) {
+        String sql = "SELECT password FROM user WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("password").equals(password);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal memverifikasi password user: " + e.getMessage(), e);
+        }
+        return false;
+    }
+
     private User mapResultSet(ResultSet rs) throws SQLException {
         User user = new User();
         user.setId(rs.getInt("id"));

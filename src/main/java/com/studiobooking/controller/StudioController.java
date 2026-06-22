@@ -48,7 +48,7 @@ public class StudioController {
     }
 
     private void loadData() {
-        java.util.List<Studio> list = studioDAO.getByUserId(Main.getCurrentUser().getId());
+        java.util.List<Studio> list = studioDAO.getAll();
         studioList = FXCollections.observableArrayList(list);
         filteredList = new FilteredList<>(studioList, p -> true);
         tblStudio.setItems(filteredList);
@@ -234,7 +234,7 @@ public class StudioController {
         wrapper.setPadding(new Insets(20));
 
         dialog.getDialogPane().setContent(wrapper);
-        dialog.getDialogPane().setPrefSize(520, 500);
+        dialog.getDialogPane().setPrefSize(520, 420);
         dialog.getDialogPane().setStyle("-fx-background-color: transparent;");
 
         btnSave.setOnAction(e -> {
@@ -289,11 +289,10 @@ public class StudioController {
 
             if (!valid) return;
 
-            // Cek duplikasi nama studio (case-insensitive) untuk user yang sama
+            // Cek duplikasi nama studio (case-insensitive)
             // Saat Edit, kecualikan studio yang sedang diedit (existing.getId())
             Integer excludeId = (existing != null) ? existing.getId() : null;
-            int userId = Main.getCurrentUser().getId();
-            if (studioDAO.existsByNamaForUser(userId, nama, excludeId)) {
+            if (studioDAO.existsByNama(nama, excludeId)) {
                 showDialogFieldError(txtNama, lblNamaError, "Nama studio sudah digunakan. Gunakan nama lain.");
                 return;
             }

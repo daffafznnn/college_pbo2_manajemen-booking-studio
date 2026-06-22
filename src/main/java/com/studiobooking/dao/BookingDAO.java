@@ -38,13 +38,42 @@ public class BookingDAO {
         }
     }
 
-    public List<Booking> getByUserId(int userId) {
+    public void update(Booking booking) {
+        String sql = "UPDATE booking SET nama_customer = ?, studio_id = ?, tanggal = ?, jam_mulai = ?, jam_selesai = ?, durasi = ?, total_biaya = ?, status = ? WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, booking.getNamaCustomer());
+            stmt.setInt(2, booking.getStudio().getId());
+            stmt.setDate(3, Date.valueOf(booking.getTanggal()));
+            stmt.setTime(4, Time.valueOf(booking.getJamMulai()));
+            stmt.setTime(5, Time.valueOf(booking.getJamSelesai()));
+            stmt.setInt(6, booking.getDurasi());
+            stmt.setDouble(7, booking.getTotalBiaya());
+            stmt.setString(8, booking.getStatus());
+            stmt.setInt(9, booking.getId());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mengupdate booking: " + e.getMessage(), e);
+        }
+    }
+
+    public void delete(int id) {
+        String sql = "DELETE FROM booking WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal menghapus booking: " + e.getMessage(), e);
+        }
+    }
+
+    public List<Booking> getAll() {
         String sql = "SELECT b.*, s.nama_studio, s.tarif_per_jam, s.deskripsi as studio_deskripsi, s.user_id as studio_user_id " +
-                "FROM booking b JOIN studio s ON b.studio_id = s.id WHERE b.user_id = ? ORDER BY b.tanggal DESC, b.jam_mulai DESC";
+                "FROM booking b JOIN studio s ON b.studio_id = s.id ORDER BY b.tanggal DESC, b.jam_mulai DESC";
         List<Booking> list = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     list.add(mapResultSet(rs));
@@ -56,14 +85,13 @@ public class BookingDAO {
         return list;
     }
 
-    public List<Booking> getByUserIdAndStudioId(int userId, int studioId) {
+    public List<Booking> getByStudioId(int studioId) {
         String sql = "SELECT b.*, s.nama_studio, s.tarif_per_jam, s.deskripsi as studio_deskripsi, s.user_id as studio_user_id " +
-                "FROM booking b JOIN studio s ON b.studio_id = s.id WHERE b.user_id = ? AND b.studio_id = ? ORDER BY b.tanggal DESC, b.jam_mulai DESC";
+                "FROM booking b JOIN studio s ON b.studio_id = s.id WHERE b.studio_id = ? ORDER BY b.tanggal DESC, b.jam_mulai DESC";
         List<Booking> list = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
-            stmt.setInt(2, studioId);
+            stmt.setInt(1, studioId);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     list.add(mapResultSet(rs));
@@ -75,34 +103,32 @@ public class BookingDAO {
         return list;
     }
 
-    public List<Booking> getByUserIdAndTanggal(int userId, LocalDate tanggal) {
+    public List<Booking> getByTanggal(LocalDate tanggal) {
         String sql = "SELECT b.*, s.nama_studio, s.tarif_per_jam, s.deskripsi as studio_deskripsi, s.user_id as studio_user_id " +
-                "FROM booking b JOIN studio s ON b.studio_id = s.id WHERE b.user_id = ? AND b.tanggal = ? ORDER BY b.jam_mulai";
+                "FROM booking b JOIN studio s ON b.studio_id = s.id WHERE b.tanggal = ? ORDER BY b.jam_mulai";
         List<Booking> list = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
+            stmt.setDate(1, Date.valueOf(tanggal));
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapResultSet(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mengambil booking: " + e.getMessage(), e);
+        }
+        return list;
+    }
+
+    public List<Booking> getByStudioIdAndTanggal(int studioId, LocalDate tanggal) {
+        String sql = "SELECT b.*, s.nama_studio, s.tarif_per_jam, s.deskripsi as studio_deskripsi, s.user_id as studio_user_id " +
+                "FROM booking b JOIN studio s ON b.studio_id = s.id WHERE b.studio_id = ? AND b.tanggal = ? ORDER BY b.jam_mulai";
+        List<Booking> list = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, studioId);
             stmt.setDate(2, Date.valueOf(tanggal));
-            try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) {
-                    list.add(mapResultSet(rs));
-                }
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("Gagal mengambil booking: " + e.getMessage(), e);
-        }
-        return list;
-    }
-
-    public List<Booking> getByUserIdStudioIdAndTanggal(int userId, int studioId, LocalDate tanggal) {
-        String sql = "SELECT b.*, s.nama_studio, s.tarif_per_jam, s.deskripsi as studio_deskripsi, s.user_id as studio_user_id " +
-                "FROM booking b JOIN studio s ON b.studio_id = s.id WHERE b.user_id = ? AND b.studio_id = ? AND b.tanggal = ? ORDER BY b.jam_mulai";
-        List<Booking> list = new ArrayList<>();
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
-            stmt.setInt(2, studioId);
-            stmt.setDate(3, Date.valueOf(tanggal));
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     list.add(mapResultSet(rs));
@@ -126,11 +152,10 @@ public class BookingDAO {
         }
     }
 
-    public int countByUserId(int userId) {
-        String sql = "SELECT COUNT(*) FROM booking WHERE user_id = ?";
+    public int countAll() {
+        String sql = "SELECT COUNT(*) FROM booking";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) return rs.getInt(1);
             }
@@ -140,12 +165,11 @@ public class BookingDAO {
         return 0;
     }
 
-    public int countByUserIdAndTanggal(int userId, LocalDate tanggal) {
-        String sql = "SELECT COUNT(*) FROM booking WHERE user_id = ? AND tanggal = ?";
+    public int countByTanggal(LocalDate tanggal) {
+        String sql = "SELECT COUNT(*) FROM booking WHERE tanggal = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
-            stmt.setDate(2, Date.valueOf(tanggal));
+            stmt.setDate(1, Date.valueOf(tanggal));
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) return rs.getInt(1);
             }
@@ -155,12 +179,11 @@ public class BookingDAO {
         return 0;
     }
 
-    public int countByUserIdAndStatus(int userId, String status) {
-        String sql = "SELECT COUNT(*) FROM booking WHERE user_id = ? AND status = ?";
+    public int countByStatus(String status) {
+        String sql = "SELECT COUNT(*) FROM booking WHERE status = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
-            stmt.setString(2, status);
+            stmt.setString(1, status);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) return rs.getInt(1);
             }
@@ -170,11 +193,10 @@ public class BookingDAO {
         return 0;
     }
 
-    public double sumPendapatanByUserId(int userId) {
-        String sql = "SELECT COALESCE(SUM(total_biaya), 0) FROM booking WHERE user_id = ? AND status = 'Selesai'";
+    public double sumPendapatan() {
+        String sql = "SELECT COALESCE(SUM(total_biaya), 0) FROM booking WHERE status = 'Selesai'";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) return rs.getDouble(1);
             }
@@ -184,14 +206,27 @@ public class BookingDAO {
         return 0;
     }
 
-    public List<Booking> getLatestByUserId(int userId, int limit) {
+    public double sumPendapatanHariIni(LocalDate tanggal) {
+        String sql = "SELECT COALESCE(SUM(total_biaya), 0) FROM booking WHERE status = 'Selesai' AND tanggal = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setDate(1, Date.valueOf(tanggal));
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) return rs.getDouble(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal menghitung pendapatan hari ini: " + e.getMessage(), e);
+        }
+        return 0;
+    }
+
+    public List<Booking> getLatest(int limit) {
         String sql = "SELECT b.*, s.nama_studio, s.tarif_per_jam, s.deskripsi as studio_deskripsi, s.user_id as studio_user_id " +
-                "FROM booking b JOIN studio s ON b.studio_id = s.id WHERE b.user_id = ? ORDER BY b.created_at DESC LIMIT ?";
+                "FROM booking b JOIN studio s ON b.studio_id = s.id ORDER BY b.created_at DESC LIMIT ?";
         List<Booking> list = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, userId);
-            stmt.setInt(2, limit);
+            stmt.setInt(1, limit);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     list.add(mapResultSet(rs));
@@ -238,6 +273,26 @@ public class BookingDAO {
             stmt.setDate(2, Date.valueOf(tanggal));
             stmt.setTime(3, Time.valueOf(jamSelesai));
             stmt.setTime(4, Time.valueOf(jamMulai));
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) return rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mengecek overlap jadwal: " + e.getMessage(), e);
+        }
+        return false;
+    }
+
+    public boolean hasOverlappingBookingExclude(int studioId, LocalDate tanggal, LocalTime jamMulai, LocalTime jamSelesai, int excludeBookingId) {
+        String sql = "SELECT COUNT(*) FROM booking " +
+                "WHERE studio_id = ? AND tanggal = ? AND status = 'On Booking' " +
+                "AND jam_mulai < ? AND jam_selesai > ? AND id != ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, studioId);
+            stmt.setDate(2, Date.valueOf(tanggal));
+            stmt.setTime(3, Time.valueOf(jamSelesai));
+            stmt.setTime(4, Time.valueOf(jamMulai));
+            stmt.setInt(5, excludeBookingId);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) return rs.getInt(1) > 0;
             }

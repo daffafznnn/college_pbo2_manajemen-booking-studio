@@ -1,6 +1,5 @@
 package com.studiobooking.controller;
 
-import com.studiobooking.Main;
 import com.studiobooking.dao.BookingDAO;
 import com.studiobooking.dao.StudioDAO;
 import com.studiobooking.model.Booking;
@@ -23,6 +22,9 @@ public class DashboardContentController {
     @FXML private Label lblStudioCount;
     @FXML private Label lblBookingTodayCount;
     @FXML private Label lblOnBookingCount;
+    @FXML private Label lblSelesaiCount;
+    @FXML private Label lblDibatalkanCount;
+    @FXML private Label lblPendapatanHariIni;
     @FXML private Label lblPendapatan;
     @FXML private TableView<Booking> tblBookingTerbaru;
     @FXML private TableColumn<Booking, Integer> colNo;
@@ -42,20 +44,24 @@ public class DashboardContentController {
     public void initialize() {
         tblBookingTerbaru.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
-        int userId = Main.getCurrentUser().getId();
-
-        int studioCount = studioDAO.countByUserId(userId);
-        int bookingToday = bookingDAO.countByUserIdAndTanggal(userId, LocalDate.now());
-        int onBooking = bookingDAO.countByUserIdAndStatus(userId, "On Booking");
-        double pendapatan = bookingDAO.sumPendapatanByUserId(userId);
+        int studioCount = studioDAO.countAll();
+        int bookingToday = bookingDAO.countByTanggal(LocalDate.now());
+        int onBooking = bookingDAO.countByStatus("On Booking");
+        int selesai = bookingDAO.countByStatus("Selesai");
+        int dibatalkan = bookingDAO.countByStatus("Dibatalkan");
+        double pendapatanHariIni = bookingDAO.sumPendapatanHariIni(LocalDate.now());
+        double pendapatan = bookingDAO.sumPendapatan();
 
         lblStudioCount.setText(String.valueOf(studioCount));
         lblBookingTodayCount.setText(String.valueOf(bookingToday));
         lblOnBookingCount.setText(String.valueOf(onBooking));
+        lblSelesaiCount.setText(String.valueOf(selesai));
+        lblDibatalkanCount.setText(String.valueOf(dibatalkan));
+        lblPendapatanHariIni.setText(rupiahFormat.format(pendapatanHariIni));
         lblPendapatan.setText(rupiahFormat.format(pendapatan));
 
         setupTable();
-        List<Booking> latest = bookingDAO.getLatestByUserId(userId, 5);
+        List<Booking> latest = bookingDAO.getLatest(5);
         tblBookingTerbaru.setItems(FXCollections.observableArrayList(latest));
     }
 

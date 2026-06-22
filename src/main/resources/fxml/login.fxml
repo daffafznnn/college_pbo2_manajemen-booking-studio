@@ -24,7 +24,11 @@
 
                 <VBox spacing="4">
                     <Label text="Password" styleClass="label-secondary"/>
-                    <PasswordField fx:id="txtPassword" promptText="Masukkan password"/>
+                    <StackPane alignment="CENTER_RIGHT">
+                        <PasswordField fx:id="txtPassword" promptText="Masukkan password" style="-fx-padding: 10 40 10 14;"/>
+                        <TextField fx:id="txtPasswordPlain" promptText="Masukkan password" visible="false" managed="false" style="-fx-padding: 10 40 10 14;"/>
+                        <Button fx:id="btnTogglePassword" style="-fx-background-color: transparent; -fx-cursor: hand; -fx-padding: 0 10 0 0;" focusTraversable="false"/>
+                    </StackPane>
                     <Label fx:id="lblPasswordError" text="" styleClass="label-error" visible="false" managed="false"/>
                 </VBox>
 

@@ -17,12 +17,13 @@
                 <Label fx:id="menuDashboard" text="Dashboard" styleClass="sidebar-menu-item" onMouseClicked="#handleMenuDashboard"/>
                 <Label fx:id="menuStudio" text="Kelola Studio" styleClass="sidebar-menu-item" onMouseClicked="#handleMenuStudio"/>
                 <Label fx:id="menuBooking" text="Booking Studio" styleClass="sidebar-menu-item" onMouseClicked="#handleMenuBooking"/>
-                <Label fx:id="menuJadwal" text="Jadwal Booking" styleClass="sidebar-menu-item" onMouseClicked="#handleMenuJadwal"/>
-                <Label fx:id="menuStatus" text="Kelola Status" styleClass="sidebar-menu-item" onMouseClicked="#handleMenuStatus"/>
             </VBox>
             <VBox styleClass="sidebar-footer" spacing="12" fillWidth="true">
                 <HBox fx:id="userBox" spacing="10" alignment="CENTER_LEFT">
-                    <Label fx:id="lblUserName" text="User Name" style="-fx-text-fill:#FFFFFF; -fx-font-size:13px; -fx-font-weight:500;" wrapText="true"/>
+                    <VBox spacing="2">
+                        <Label fx:id="lblUserName" text="User Name" style="-fx-text-fill:#FFFFFF; -fx-font-size:13px; -fx-font-weight:500;" wrapText="true"/>
+                        <Label text="Edit Profil" styleClass="sidebar-user-edit"/>
+                    </VBox>
                 </HBox>
                 <Label fx:id="menuLogout" text="Logout" styleClass="sidebar-logout" maxWidth="Infinity" onMouseClicked="#handleLogout"/>
             </VBox>

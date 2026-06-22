@@ -8,13 +8,15 @@
       spacing="20">
     <padding><Insets bottom="8"/></padding>
 
-    <HBox spacing="16" alignment="CENTER_LEFT">
-        <Label text="Kelola Data Studio" styleClass="label-title" HBox.hgrow="ALWAYS"/>
-        <TextField fx:id="txtSearch" promptText="Cari studio..." styleClass="search-field" onKeyReleased="#handleSearch"/>
-        <Button fx:id="btnTambah" text="+ Tambah Studio" styleClass="btn-primary" onAction="#handleTambah"/>
-    </HBox>
+    <Label text="Kelola Data Studio" styleClass="label-title"/>
 
-    <VBox styleClass="section-card" spacing="0" VBox.vgrow="ALWAYS">
+    <VBox styleClass="section-card" spacing="16" VBox.vgrow="ALWAYS">
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="txtSearch" promptText="Cari studio..." styleClass="search-field" onKeyReleased="#handleSearch"/>
+            <Button fx:id="btnTambah" text="+ Tambah" styleClass="btn-primary" onAction="#handleTambah"/>
+        </HBox>
+
         <TableView fx:id="tblStudio" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="colNo" text="No" prefWidth="50" resizable="false"/>

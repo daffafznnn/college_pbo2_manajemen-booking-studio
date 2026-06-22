@@ -3,7 +3,9 @@ package com.studiobooking.controller;
 import com.studiobooking.Main;
 import com.studiobooking.dao.UserDAO;
 import com.studiobooking.model.User;
+import com.studiobooking.util.PasswordToggleUtil;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -11,11 +13,18 @@ import javafx.scene.control.TextField;
 public class LoginController {
     @FXML private TextField txtUsername;
     @FXML private PasswordField txtPassword;
+    @FXML private TextField txtPasswordPlain;
+    @FXML private Button btnTogglePassword;
     @FXML private Label lblUsernameError;
     @FXML private Label lblPasswordError;
     @FXML private Label lblGeneralError;
 
     private final UserDAO userDAO = new UserDAO();
+
+    @FXML
+    public void initialize() {
+        PasswordToggleUtil.setupToggle(txtPassword, txtPasswordPlain, btnTogglePassword);
+    }
 
     @FXML
     private void handleLogin() {
@@ -31,7 +40,7 @@ public class LoginController {
         }
 
         if (password.isEmpty()) {
-            showError(txtPassword, lblPasswordError, "Password wajib diisi");
+            showError(txtPassword.isVisible() ? txtPassword : txtPasswordPlain, lblPasswordError, "Password wajib diisi");
             valid = false;
         }
 
@@ -43,7 +52,7 @@ public class LoginController {
             return;
         }
 
-        if (!user.getPassword().equals(password)) {
+        if (!user.getPassword().equals(com.studiobooking.util.PasswordUtil.hashPassword(password))) {
             showGeneralError("Password salah");
             return;
         }
@@ -65,7 +74,7 @@ public class LoginController {
         }
     }
 
-    private void showError(TextField field, Label label, String message) {
+    private void showError(javafx.scene.control.Control field, Label label, String message) {
         if (field != null) {
             field.setStyle("-fx-border-color: #EF4444;");
         }
@@ -89,5 +98,6 @@ public class LoginController {
         lblGeneralError.setManaged(false);
         txtUsername.setStyle("");
         txtPassword.setStyle("");
+        txtPasswordPlain.setStyle("");
     }
 }

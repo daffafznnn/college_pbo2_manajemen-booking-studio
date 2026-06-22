@@ -10,54 +10,31 @@
 
     <Label text="Booking Studio" styleClass="label-title"/>
 
-    <VBox styleClass="form-card" spacing="18" maxWidth="600">
-        <VBox spacing="6">
-            <Label text="Nama Customer" styleClass="label-secondary"/>
-            <TextField fx:id="txtCustomer" promptText="Masukkan nama pelanggan"/>
-            <Label fx:id="lblCustomerError" text="" styleClass="label-error" visible="false" managed="false"/>
-        </VBox>
-
-        <VBox spacing="6">
-            <Label text="Pilih Studio" styleClass="label-secondary"/>
-            <ComboBox fx:id="cmbStudio" promptText="Pilih studio" maxWidth="Infinity"/>
-            <Label fx:id="lblTarif" text="Tarif: -" styleClass="label-tarif"/>
-            <Label fx:id="lblStudioError" text="" styleClass="label-error" visible="false" managed="false"/>
-        </VBox>
-
-        <HBox spacing="16">
-            <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <Label text="Tanggal Booking" styleClass="label-secondary"/>
-                <DatePicker fx:id="dpTanggal" maxWidth="Infinity"/>
-                <Label fx:id="lblTanggalError" text="" styleClass="label-error" visible="false" managed="false"/>
-            </VBox>
-            <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <Label text="Jam Mulai" styleClass="label-secondary"/>
-                <ComboBox fx:id="cmbJamMulai" promptText="Pilih jam" maxWidth="Infinity"/>
-                <Label fx:id="lblJamMulaiError" text="" styleClass="label-error" visible="false" managed="false"/>
-            </VBox>
+    <VBox styleClass="section-card" spacing="16" VBox.vgrow="ALWAYS">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <DatePicker fx:id="dpFilterTanggal" promptText="Tanggal" prefWidth="170"/>
+            <ComboBox fx:id="cmbFilterStudio" promptText="Semua Studio" prefWidth="160"/>
+            <ComboBox fx:id="cmbFilterStatus" promptText="Semua Status" prefWidth="150"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="txtSearch" promptText="Cari customer..." prefWidth="180"/>
+            <Button fx:id="btnTambah" text="+ Tambah" styleClass="btn-primary" onAction="#handleTambah"/>
         </HBox>
 
-        <HBox spacing="16">
-            <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <Label text="Durasi (jam)" styleClass="label-secondary"/>
-                <ComboBox fx:id="cmbDurasi" promptText="Pilih durasi" maxWidth="Infinity"/>
-                <Label fx:id="lblDurasiError" text="" styleClass="label-error" visible="false" managed="false"/>
-            </VBox>
-            <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <Label text="Jam Selesai" styleClass="label-secondary"/>
-                <TextField fx:id="txtJamSelesai" editable="false" styleClass="text-field" style="-fx-background-color: #F8FAFC; -fx-text-fill: #64748B;"/>
-            </VBox>
-        </HBox>
-
-        <VBox spacing="6">
-            <Label text="Total Biaya" styleClass="label-secondary"/>
-            <TextField fx:id="txtTotalBiaya" editable="false" style="-fx-background-color: #F8FAFC; -fx-text-fill: #0F172A; -fx-font-weight: 600;"/>
-        </VBox>
-
-        <HBox spacing="12" alignment="CENTER_RIGHT">
-            <padding><Insets top="4"/></padding>
-            <Button fx:id="btnBatal" text="Batal" styleClass="btn-secondary" onAction="#handleBatal"/>
-            <Button fx:id="btnSimpan" text="Simpan Booking" styleClass="btn-primary" onAction="#handleSimpan"/>
-        </HBox>
+        <TableView fx:id="tblBooking" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="140"/>
+                <TableColumn fx:id="colStudio" text="Studio" prefWidth="100"/>
+                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="95"/>
+                <TableColumn fx:id="colJamMulai" text="Jam Mulai" prefWidth="85"/>
+                <TableColumn fx:id="colJamSelesai" text="Jam Selesai" prefWidth="90"/>
+                <TableColumn fx:id="colDurasi" text="Durasi" prefWidth="65"/>
+                <TableColumn fx:id="colTotalBiaya" text="Total Biaya" prefWidth="115"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="145"/>
+                <TableColumn fx:id="colAksi" text="Aksi" prefWidth="165" resizable="false"/>
+            </columns>
+            <placeholder>
+                <Label text="Belum ada data booking" styleClass="placeholder-label"/>
+            </placeholder>
+        </TableView>
     </VBox>
 </VBox>
