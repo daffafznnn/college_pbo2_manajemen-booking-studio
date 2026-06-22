@@ -5,7 +5,6 @@ import com.studiobooking.dao.BookingDAO;
 import com.studiobooking.model.Booking;
 import com.studiobooking.util.DialogHelper;
 import javafx.beans.property.SimpleIntegerProperty;
-import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -15,7 +14,6 @@ import javafx.scene.layout.HBox;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Optional;
 
 public class StatusController {
     @FXML private TableView<Booking> tblBooking;
@@ -137,7 +135,7 @@ public class StatusController {
         );
 
         if (confirmed) {
-            bookingDAO.updateStatus(booking.getId(), newStatus);
+            bookingDAO.updateStatus(booking.getId(), newStatus, Main.getCurrentUser().getId());
             loadData();
             DialogHelper.showSuccess("Berhasil", "Status booking berhasil diubah menjadi " + newStatus + ".");
         }

@@ -3,6 +3,7 @@ package com.studiobooking;
 import com.studiobooking.model.User;
 import javafx.animation.FadeTransition;
 import javafx.application.Application;
+import javafx.application.HostServices;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -16,6 +17,7 @@ public class Main extends Application {
     private static Stage primaryStage;
     private static Scene mainScene;
     private static StackPane rootContainer;
+    private static HostServices appHostServices;
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -23,6 +25,8 @@ public class Main extends Application {
         rootContainer = new StackPane();
         mainScene = new Scene(rootContainer);
         mainScene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
+
+        appHostServices = getHostServices();
 
         stage.setTitle("Studio Musik Booking");
         stage.setMinWidth(900);
@@ -39,13 +43,6 @@ public class Main extends Application {
         Parent root = loader.load();
         transitionTo(root);
         primaryStage.setTitle("Login — Studio Musik Booking");
-    }
-
-    public static void showRegister() throws Exception {
-        FXMLLoader loader = new FXMLLoader(Main.class.getResource("/fxml/register.fxml"));
-        Parent root = loader.load();
-        transitionTo(root);
-        primaryStage.setTitle("Register — Studio Musik Booking");
     }
 
     public static void showDashboard() throws Exception {
@@ -76,6 +73,10 @@ public class Main extends Application {
 
     public static Stage getPrimaryStage() {
         return primaryStage;
+    }
+
+    public static HostServices getAppHostServices() {
+        return appHostServices;
     }
 
     public static void main(String[] args) {

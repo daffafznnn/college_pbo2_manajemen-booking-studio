@@ -1,5 +1,6 @@
 package com.studiobooking.dao;
 
+import com.studiobooking.exception.DataAccessException;
 import com.studiobooking.model.Studio;
 import com.studiobooking.model.User;
 import com.studiobooking.util.DatabaseConnection;
@@ -20,37 +21,40 @@ public class StudioDAO {
             stmt.setDouble(4, studio.getTarifPerJam());
             stmt.executeUpdate();
             try (ResultSet rs = stmt.getGeneratedKeys()) {
-                if (rs.next()) {
-                    studio.setId(rs.getInt(1));
-                }
+                if (rs.next()) studio.setId(rs.getInt(1));
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Gagal menyimpan studio: " + e.getMessage(), e);
+            throw new DataAccessException("Gagal menyimpan studio: " + e.getMessage(), e);
         }
     }
 
+    /** Owner-scoped update: only modifies studio when user_id matches. */
     public void update(Studio studio) {
-        String sql = "UPDATE studio SET nama_studio = ?, deskripsi = ?, tarif_per_jam = ? WHERE id = ?";
+        String sql = "UPDATE studio SET nama_studio = ?, deskripsi = ?, tarif_per_jam = ? " +
+                     "WHERE id = ? AND user_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, studio.getNamaStudio());
             stmt.setString(2, studio.getDeskripsi());
             stmt.setDouble(3, studio.getTarifPerJam());
             stmt.setInt(4, studio.getId());
+            stmt.setInt(5, studio.getUser().getId());
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Gagal mengupdate studio: " + e.getMessage(), e);
+            throw new DataAccessException("Gagal mengupdate studio: " + e.getMessage(), e);
         }
     }
 
-    public void delete(int id) {
-        String sql = "DELETE FROM studio WHERE id = ?";
+    /** Owner-scoped delete: only removes studio when user_id matches. */
+    public void delete(int id, int userId) {
+        String sql = "DELETE FROM studio WHERE id = ? AND user_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);
+            stmt.setInt(2, userId);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Gagal menghapus studio: " + e.getMessage(), e);
+            throw new DataAccessException("Gagal menghapus studio: " + e.getMessage(), e);
         }
     }
 
@@ -61,28 +65,26 @@ public class StudioDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, userId);
             try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) {
-                    list.add(mapResultSet(rs));
-                }
+                while (rs.next()) list.add(mapResultSet(rs));
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Gagal mengambil studio: " + e.getMessage(), e);
+            throw new DataAccessException("Gagal mengambil studio: " + e.getMessage(), e);
         }
         return list;
     }
 
-    public Studio getById(int id) {
-        String sql = "SELECT * FROM studio WHERE id = ?";
+    /** Owner-scoped lookup: returns null if studio doesn't belong to userId. */
+    public Studio getByIdForUser(int id, int userId) {
+        String sql = "SELECT * FROM studio WHERE id = ? AND user_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);
+            stmt.setInt(2, userId);
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return mapResultSet(rs);
-                }
+                if (rs.next()) return mapResultSet(rs);
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Gagal mengambil studio: " + e.getMessage(), e);
+            throw new DataAccessException("Gagal mengambil studio: " + e.getMessage(), e);
         }
         return null;
     }
@@ -96,20 +98,11 @@ public class StudioDAO {
                 if (rs.next()) return rs.getInt(1);
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Gagal menghitung studio: " + e.getMessage(), e);
+            throw new DataAccessException("Gagal menghitung studio: " + e.getMessage(), e);
         }
         return 0;
     }
 
-    /**
-     * Cek apakah nama studio sudah digunakan oleh user yang sama (case-insensitive).
-     * Jika excludeId != null, maka studio dengan ID tersebut dikecualikan (untuk kasus Edit).
-     *
-     * @param userId    ID user pemilik studio
-     * @param nama      Nama studio yang ingin dicek
-     * @param excludeId ID studio yang dikecualikan (null jika Tambah baru)
-     * @return true jika nama sudah ada, false jika belum
-     */
     public boolean existsByNamaForUser(int userId, String nama, Integer excludeId) {
         String sql = excludeId != null
                 ? "SELECT COUNT(*) FROM studio WHERE user_id = ? AND LOWER(nama_studio) = LOWER(?) AND id != ?"
@@ -123,7 +116,7 @@ public class StudioDAO {
                 if (rs.next()) return rs.getInt(1) > 0;
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Gagal mengecek nama studio: " + e.getMessage(), e);
+            throw new DataAccessException("Gagal mengecek nama studio: " + e.getMessage(), e);
         }
         return false;
     }
@@ -134,6 +127,10 @@ public class StudioDAO {
         studio.setNamaStudio(rs.getString("nama_studio"));
         studio.setDeskripsi(rs.getString("deskripsi"));
         studio.setTarifPerJam(rs.getDouble("tarif_per_jam"));
+        // Populate partial User so owner-scoped update/delete can read user_id without extra query.
+        User owner = new User();
+        owner.setId(rs.getInt("user_id"));
+        studio.setUser(owner);
         Timestamp created = rs.getTimestamp("created_at");
         if (created != null) studio.setCreatedAt(created.toLocalDateTime());
         Timestamp updated = rs.getTimestamp("updated_at");

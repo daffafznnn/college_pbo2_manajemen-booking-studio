@@ -19,6 +19,8 @@
         <javafx.version>21.0.2</javafx.version>
         <mysql.version>8.3.0</mysql.version>
         <dotenv.version>3.0.0</dotenv.version>
+        <junit.version>5.10.2</junit.version>
+        <mockito.version>5.11.0</mockito.version>
     </properties>
 
     <dependencies>
@@ -42,6 +44,23 @@
             <artifactId>dotenv-java</artifactId>
             <version>${dotenv.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -52,6 +71,19 @@
                 <version>3.11.0</version>
                 <configuration>
                     <release>17</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <argLine>
+                        --add-opens com.studiobooking/com.studiobooking.util=ALL-UNNAMED
+                        --add-opens com.studiobooking/com.studiobooking.dao=ALL-UNNAMED
+                        --add-opens com.studiobooking/com.studiobooking.controller=ALL-UNNAMED
+                        --add-opens com.studiobooking/com.studiobooking.auth=ALL-UNNAMED
+                    </argLine>
                 </configuration>
             </plugin>
             <plugin>

@@ -136,7 +136,8 @@ public class StudioController {
     }
 
     private void handleHapus(Studio studio) {
-        boolean hasActive = bookingDAO.hasActiveBooking(studio.getId());
+        int userId = Main.getCurrentUser().getId();
+        boolean hasActive = bookingDAO.hasActiveBooking(studio.getId(), userId);
         String msg = hasActive
                 ? "Studio ini masih memiliki booking aktif. Apakah Anda yakin ingin menghapusnya?\n\nTindakan ini tidak dapat dibatalkan."
                 : "Apakah Anda yakin ingin menghapus studio \"" + studio.getNamaStudio() + "\"?\n\nTindakan ini tidak dapat dibatalkan.";
@@ -144,7 +145,7 @@ public class StudioController {
         boolean confirmed = DialogHelper.showConfirmDanger("Konfirmasi Hapus", msg, true);
         if (confirmed) {
             String namaStudio = studio.getNamaStudio();
-            studioDAO.delete(studio.getId());
+            studioDAO.delete(studio.getId(), userId);
             loadData();
             DialogHelper.showSuccess("Studio Dihapus", "Studio \"" + namaStudio + "\" berhasil dihapus.");
         }

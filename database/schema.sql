@@ -7,23 +7,29 @@ CREATE DATABASE IF NOT EXISTS studio_booking_db
 
 USE studio_booking_db;
 
+-- Drop in FK-safe order
+DROP TABLE IF EXISTS booking;
+DROP TABLE IF EXISTS studio;
+DROP TABLE IF EXISTS user;
+
 -- =============================================
--- TABLE: user
+-- TABLE: user  (Google OAuth identity)
 -- =============================================
-CREATE TABLE IF NOT EXISTS user (
-  id         INT AUTO_INCREMENT PRIMARY KEY,
-  full_name  VARCHAR(100)  NOT NULL,
-  username   VARCHAR(50)   NOT NULL UNIQUE,
-  password   VARCHAR(255)  NOT NULL,
-  created_at DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+CREATE TABLE user (
+  id          INT           AUTO_INCREMENT PRIMARY KEY,
+  google_id   VARCHAR(255)  NOT NULL UNIQUE,
+  email       VARCHAR(255)  NOT NULL UNIQUE,
+  full_name   VARCHAR(255)  NOT NULL,
+  picture_url VARCHAR(512)  NULL,
+  created_at  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- =============================================
 -- TABLE: studio
 -- =============================================
-CREATE TABLE IF NOT EXISTS studio (
-  id            INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE studio (
+  id            INT           AUTO_INCREMENT PRIMARY KEY,
   user_id       INT           NOT NULL,
   nama_studio   VARCHAR(100)  NOT NULL,
   deskripsi     TEXT,
@@ -38,8 +44,8 @@ CREATE TABLE IF NOT EXISTS studio (
 -- =============================================
 -- TABLE: booking
 -- =============================================
-CREATE TABLE IF NOT EXISTS booking (
-  id             INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE booking (
+  id             INT            AUTO_INCREMENT PRIMARY KEY,
   user_id        INT            NOT NULL,
   nama_customer  VARCHAR(100)   NOT NULL,
   studio_id      INT            NOT NULL,
@@ -56,17 +62,14 @@ CREATE TABLE IF NOT EXISTS booking (
   CONSTRAINT fk_booking_studio FOREIGN KEY (studio_id)
     REFERENCES studio(id) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT chk_durasi CHECK (durasi >= 1),
-  CONSTRAINT chk_biaya CHECK (total_biaya >= 0)
+  CONSTRAINT chk_biaya  CHECK (total_biaya >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- =============================================
 -- INDEXES
 -- =============================================
-CREATE INDEX idx_booking_tanggal   ON booking(tanggal);
-CREATE INDEX idx_booking_studio_id ON booking(studio_id);
-CREATE INDEX idx_booking_user_id   ON booking(user_id);
-CREATE INDEX idx_studio_user_id    ON studio(user_id);
-
--- Index composite untuk mempercepat pengecekan overlap jadwal booking
--- (studio_id + tanggal + status adalah kombinasi yang dicari saat validasi overlap)
-CREATE INDEX idx_booking_overlap_check ON booking(studio_id, tanggal, status);
+CREATE INDEX idx_booking_tanggal    ON booking(tanggal);
+CREATE INDEX idx_booking_studio_id  ON booking(studio_id);
+CREATE INDEX idx_booking_user_id    ON booking(user_id);
+CREATE INDEX idx_studio_user_id     ON studio(user_id);
+CREATE INDEX idx_booking_overlap    ON booking(studio_id, tanggal, status);

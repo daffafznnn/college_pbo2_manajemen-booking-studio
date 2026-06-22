@@ -15,7 +15,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Optional;
 
 public class BookingController {
     @FXML private TextField txtCustomer;
@@ -179,7 +178,7 @@ public class BookingController {
         }
 
         // B1: Cek overlap jadwal booking
-        if (bookingDAO.hasOverlappingBooking(studio.getId(), tanggal, jamMulai, jamSelesai)) {
+        if (bookingDAO.hasOverlappingBooking(studio.getId(), tanggal, jamMulai, jamSelesai, Main.getCurrentUser().getId())) {
             showError(cmbJamMulai, lblJamMulaiError, "Studio sudah dibooking pada waktu tersebut. Pilih jam lain.");
             return;
         }

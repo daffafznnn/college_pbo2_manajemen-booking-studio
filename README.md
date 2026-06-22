@@ -1,122 +1,118 @@
 # Studio Musik Booking
 
-## Overview
-Sistem Manajemen Booking Studio Musik adalah aplikasi desktop berbasis Java yang dirancang untuk membantu pengelola studio musik dalam mengelola operasional harian secara efisien. Sistem ini mengotomatisasi proses autentikasi pengguna, pengelolaan data studio, pencatatan booking pelanggan, penyajian jadwal booking secara visual, serta perhitungan biaya sewa secara otomatis.
-
-Aplikasi menggunakan **JavaFX** untuk antarmuka grafis dan **MySQL** sebagai sistem manajemen basis data, terintegrasi melalui **JDBC**. Dengan arsitektur MVC dan pola DAO, aplikasi ini modular, mudah dipelihara, dan siap untuk dikembangkan lebih lanjut.
+Aplikasi desktop untuk mengelola studio musik dan booking pelanggan. Login menggunakan akun Google — tidak perlu registrasi atau password manual.
 
 ## Tech Stack
-- **Java** 17+
-- **JavaFX** 21.0+
-- **MySQL** 8.3+
-- **JDBC** (mysql-connector-j 8.3+)
-- **dotenv-java** 3.0+
-- **Maven** 3.9+
 
-## Prerequisites
-Sebelum menjalankan aplikasi, pastikan sudah terinstal:
-- JDK 17
-- MySQL Server 8
-- Maven 3 (atau gunakan IDE)
-- IDE (opsional): IntelliJ IDEA / NetBeans / VS Code
+| Komponen    | Versi  |
+| ----------- | ------ |
+| Java        | 17     |
+| JavaFX      | 21     |
+| MySQL       | 8.3+   |
+| Maven       | 3.9+   |
+| Gson        | 2.10.1 |
+| dotenv-java | 3.0    |
 
-## Konfigurasi & Instalasi
+## Cara Menjalankan
 
-### 1. Clone Repository
+### 1. Clone & masuk ke folder project
+
 ```bash
 git clone [url-repository]
 cd [nama-project]
 ```
 
-### 2. Setup Database
-Jalankan script SQL untuk membuat database dan tabel:
+### 2. Setup database
+
 ```bash
 mysql -u root -p < database/schema.sql
 ```
-Atau jalankan script SQL secara manual di MySQL Workbench / phpMyAdmin.
 
-### 3. Setup Environment Variables
-```bash
-cp .env.example .env
+### 3. Setup environment variables
+
+Buat file `.env` di root project:
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=studio_booking_db
+DB_USERNAME=root
+DB_PASSWORD=your_password
+
+CLIENT_ID=your_google_client_id
+CLIENT_SECRET=your_google_client_secret
 ```
-Edit file `.env` dan sesuaikan nilai-nilainya dengan konfigurasi MySQL di komputer Anda:
-- `DB_HOST` — hostname MySQL (default: localhost)
-- `DB_PORT` — port MySQL (default: 3306)
-- `DB_NAME` — nama database (default: studio_booking_db)
-- `DB_USERNAME` — username MySQL (default: root)
-- `DB_PASSWORD` — password MySQL
 
-### 4. Menjalankan Aplikasi
+### 4. Jalankan aplikasi
+
 ```bash
 mvn clean javafx:run
 ```
 
-**Jika menggunakan IDE (IntelliJ/NetBeans):**
-Buka project di IDE, lalu jalankan class `com.studiobooking.Main`.
+---
 
-## Struktur Proyek
-```
-project-root/
-├── .env.example
-├── .gitignore
-├── README.md
-├── pom.xml
-├── database/
-│   └── schema.sql
-└── src/
-    └── main/
-        ├── java/
-        │   ├── module-info.java
-        │   └── com/studiobooking/
-        │       ├── Main.java
-        │       ├── model/
-        │       │   ├── User.java
-        │       │   ├── Studio.java
-        │       │   └── Booking.java
-        │       ├── dao/
-        │       │   ├── UserDAO.java
-        │       │   ├── StudioDAO.java
-        │       │   └── BookingDAO.java
-        │       ├── controller/
-        │       │   ├── LoginController.java
-        │       │   ├── RegisterController.java
-        │       │   ├── DashboardController.java
-        │       │   ├── DashboardContentController.java
-        │       │   ├── StudioController.java
-        │       │   ├── BookingController.java
-        │       │   ├── JadwalController.java
-        │       │   └── StatusController.java
-        │       └── util/
-        │           ├── EnvConfig.java
-        │           ├── DialogHelper.java
-        │           └── DatabaseConnection.java
-        └── resources/
-            ├── fxml/
-            │   ├── login.fxml
-            │   ├── register.fxml
-            │   ├── dashboard.fxml
-            │   ├── dashboard_content.fxml
-            │   ├── studio.fxml
-            │   ├── booking.fxml
-            │   ├── jadwal.fxml
-            │   └── status.fxml
-            └── css/
-                └── style.css
-```
+## Setup Google OAuth2
+
+Aplikasi menggunakan **Google OAuth2 Authorization Code + PKCE** (desktop flow).
+
+1. Buka [Google Cloud Console](https://console.cloud.google.com)
+2. Buat project → **APIs & Services** → **Credentials**
+3. Klik **Create Credentials** → **OAuth client ID**
+4. Pilih tipe: **Desktop app**
+5. Salin `Client ID` dan `Client Secret` ke file `.env`
+6. Di halaman **OAuth consent screen**:
+   - Jika status masih **Testing**, tambahkan email penguji di tab **Test users**
+
+> Port loopback (`127.0.0.1`) otomatis diizinkan untuk tipe Desktop app — tidak perlu mendaftarkan redirect URI secara manual.
+
+---
 
 ## Fitur
-- **Autentikasi** — Register dan Login untuk keamanan akses
-- **Dashboard** — Ringkasan data studio, booking hari ini, on booking, dan total pendapatan
-- **Kelola Studio** — Tambah, ubah, hapus, dan lihat data studio dengan pencarian
-- **Booking Studio** — Buat booking dengan perhitungan biaya otomatis
-- **Jadwal Booking** — Lihat dan filter jadwal booking berdasarkan studio dan tanggal
-- **Kelola Status** — Ubah status booking (On Booking / Selesai / Dibatalkan)
 
-## Troubleshooting
-| Masalah | Solusi |
-|---------|--------|
-| `Connection refused` | Pastikan MySQL server sudah berjalan dan port sesuai `.env` |
-| `Unknown database` | Pastikan database sudah dibuat dengan menjalankan SQL DDL script di `database/schema.sql` |
-| `.env file not found` | Pastikan file `.env` ada di root project (salin dari `.env.example`) |
-| `Access denied for user` | Cek username dan password di file `.env` |
-| JavaFX runtime error | Pastikan JavaFX SDK ter-include di module path (gunakan `mvn javafx:run`) |
+- **Login Google** — Klik "Sign in with Google", browser terbuka, selesai. Tidak ada register atau reset password.
+- **Multi-tenant** — Setiap akun Google punya data studio & booking sendiri. Beda akun = data terpisah.
+- **Dashboard** — Ringkasan studio aktif, booking hari ini, status on booking, dan total pendapatan.
+- **Kelola Studio** — Tambah, edit, hapus studio dengan validasi nama duplikat.
+- **Booking** — Buat booking dengan perhitungan biaya otomatis dan cek jadwal bentrok.
+- **Jadwal** — Lihat jadwal booking per studio dan per tanggal.
+- **Kelola Status** — Ubah status booking: On Booking → Selesai / Dibatalkan.
+
+---
+
+## Struktur Project
+
+```text
+src/main/java/com/studiobooking/
+├── Main.java
+├── auth/
+│   ├── GoogleOAuthService.java   ← orkestrasi flow OAuth2
+│   ├── LoopbackReceiver.java     ← server loopback 127.0.0.1
+│   ├── PkceUtil.java             ← PKCE S256 + state generator
+│   ├── GoogleProfile.java        ← DTO hasil login (record)
+│   ├── GoogleTokenResponse.java  ← DTO token dari Google
+│   └── GoogleUserInfo.java       ← DTO userinfo dari Google
+├── controller/
+│   ├── LoginController.java
+│   ├── DashboardController.java
+│   ├── StudioController.java
+│   ├── BookingController.java
+│   ├── JadwalController.java
+│   └── StatusController.java
+├── dao/
+│   ├── UserDAO.java    ← upsertByGoogleId (create or update)
+│   ├── StudioDAO.java  ← owner-scoped queries
+│   └── BookingDAO.java ← owner-scoped queries
+├── model/
+│   ├── User.java       ← id, googleId, email, fullName, pictureUrl
+│   ├── Studio.java
+│   └── Booking.java
+├── exception/
+│   ├── AuthenticationException.java
+│   └── DataAccessException.java
+└── util/
+    ├── EnvConfig.java
+    ├── DatabaseConnection.java
+    └── DialogHelper.java
+```
+
+---

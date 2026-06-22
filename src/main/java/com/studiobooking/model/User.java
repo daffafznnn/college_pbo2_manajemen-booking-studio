@@ -3,46 +3,46 @@ package com.studiobooking.model;
 import java.time.LocalDateTime;
 
 public class User {
-    private int id;
-    private String fullName;
-    private String username;
-    private String password;
+
+    private int           id;
+    private String        googleId;
+    private String        email;
+    private String        fullName;
+    private String        pictureUrl;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
     public User() {}
 
-    public User(int id, String fullName, String username, String password,
+    public User(int id, String googleId, String email, String fullName, String pictureUrl,
                 LocalDateTime createdAt, LocalDateTime updatedAt) {
-        this.id = id;
-        this.fullName = fullName;
-        this.username = username;
-        this.password = password;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
+        this.id         = id;
+        this.googleId   = googleId;
+        this.email      = email;
+        this.fullName   = fullName;
+        this.pictureUrl = pictureUrl;
+        this.createdAt  = createdAt;
+        this.updatedAt  = updatedAt;
     }
 
-    public User(String fullName, String username, String password) {
-        this.fullName = fullName;
-        this.username = username;
-        this.password = password;
-    }
+    public int    getId()       { return id; }
+    public void   setId(int id) { this.id = id; }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public String getGoogleId()                  { return googleId; }
+    public void   setGoogleId(String googleId)   { this.googleId = googleId; }
 
-    public String getFullName() { return fullName; }
-    public void setFullName(String fullName) { this.fullName = fullName; }
+    public String getEmail()                     { return email; }
+    public void   setEmail(String email)         { this.email = email; }
 
-    public String getUsername() { return username; }
-    public void setUsername(String username) { this.username = username; }
+    public String getFullName()                  { return fullName; }
+    public void   setFullName(String fullName)   { this.fullName = fullName; }
 
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
+    public String getPictureUrl()                { return pictureUrl; }
+    public void   setPictureUrl(String url)      { this.pictureUrl = url; }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getCreatedAt()                       { return createdAt; }
+    public void          setCreatedAt(LocalDateTime createdAt){ this.createdAt = createdAt; }
 
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    public LocalDateTime getUpdatedAt()                       { return updatedAt; }
+    public void          setUpdatedAt(LocalDateTime updatedAt){ this.updatedAt = updatedAt; }
 }

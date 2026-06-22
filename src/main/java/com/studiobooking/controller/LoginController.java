@@ -1,93 +1,74 @@
 package com.studiobooking.controller;
 
 import com.studiobooking.Main;
+import com.studiobooking.auth.GoogleOAuthService;
+import com.studiobooking.auth.GoogleProfile;
 import com.studiobooking.dao.UserDAO;
+import com.studiobooking.exception.AuthenticationException;
 import com.studiobooking.model.User;
+import com.studiobooking.util.DialogHelper;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.ProgressIndicator;
 
 public class LoginController {
-    @FXML private TextField txtUsername;
-    @FXML private PasswordField txtPassword;
-    @FXML private Label lblUsernameError;
-    @FXML private Label lblPasswordError;
-    @FXML private Label lblGeneralError;
+
+    @FXML private Button btnGoogleSignIn;
+    @FXML private ProgressIndicator progressIndicator;
+    @FXML private Label lblStatus;
 
     private final UserDAO userDAO = new UserDAO();
 
     @FXML
-    private void handleLogin() {
-        clearErrors();
-        boolean valid = true;
+    private void handleGoogleSignIn() {
+        setAuthInProgress(true);
 
-        String username = txtUsername.getText().trim();
-        String password = txtPassword.getText();
+        Task<User> authTask = new Task<>() {
+            @Override
+            protected User call() {
+                GoogleOAuthService oauthService = new GoogleOAuthService(Main.getAppHostServices());
+                GoogleProfile profile = oauthService.authenticate();
+                return userDAO.upsertByGoogleId(profile);
+            }
+        };
 
-        if (username.isEmpty()) {
-            showError(txtUsername, lblUsernameError, "Username wajib diisi");
-            valid = false;
-        }
+        authTask.setOnSucceeded(e -> {
+            User user = authTask.getValue();
+            Main.setCurrentUser(user);
+            try {
+                Main.showDashboard();
+            } catch (Exception ex) {
+                setAuthInProgress(false);
+                DialogHelper.showWarning("Error", "Gagal membuka dashboard: " + ex.getMessage());
+            }
+        });
 
-        if (password.isEmpty()) {
-            showError(txtPassword, lblPasswordError, "Password wajib diisi");
-            valid = false;
-        }
+        authTask.setOnFailed(e -> {
+            setAuthInProgress(false);
+            Throwable cause = authTask.getException();
+            cause.printStackTrace();
+            String message = (cause instanceof AuthenticationException)
+                    ? cause.getMessage()
+                    : "Terjadi kesalahan: " + cause.getMessage();
+            DialogHelper.showWarning("Login Gagal", message);
+        });
 
-        if (!valid) return;
-
-        User user = userDAO.getByUsername(username);
-        if (user == null) {
-            showGeneralError("Username tidak ditemukan");
-            return;
-        }
-
-        if (!user.getPassword().equals(password)) {
-            showGeneralError("Password salah");
-            return;
-        }
-
-        Main.setCurrentUser(user);
-        try {
-            Main.showDashboard();
-        } catch (Exception e) {
-            showGeneralError("Gagal membuka dashboard: " + e.getMessage());
-        }
+        Thread thread = new Thread(authTask);
+        thread.setDaemon(true);
+        thread.start();
     }
 
-    @FXML
-    private void handleGoToRegister() {
-        try {
-            Main.showRegister();
-        } catch (Exception e) {
-            showGeneralError("Gagal membuka halaman register");
-        }
-    }
-
-    private void showError(TextField field, Label label, String message) {
-        if (field != null) {
-            field.setStyle("-fx-border-color: #EF4444;");
-        }
-        label.setText(message);
-        label.setVisible(true);
-        label.setManaged(true);
-    }
-
-    private void showGeneralError(String message) {
-        lblGeneralError.setText(message);
-        lblGeneralError.setVisible(true);
-        lblGeneralError.setManaged(true);
-    }
-
-    private void clearErrors() {
-        lblUsernameError.setVisible(false);
-        lblUsernameError.setManaged(false);
-        lblPasswordError.setVisible(false);
-        lblPasswordError.setManaged(false);
-        lblGeneralError.setVisible(false);
-        lblGeneralError.setManaged(false);
-        txtUsername.setStyle("");
-        txtPassword.setStyle("");
+    private void setAuthInProgress(boolean inProgress) {
+        Platform.runLater(() -> {
+            btnGoogleSignIn.setDisable(inProgress);
+            progressIndicator.setVisible(inProgress);
+            progressIndicator.setManaged(inProgress);
+            lblStatus.setText(inProgress ? "Menunggu autentikasi Google..." : "");
+            lblStatus.setVisible(inProgress);
+            lblStatus.setManaged(inProgress);
+        });
     }
 }
