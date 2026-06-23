@@ -10,28 +10,47 @@
 
     <Label text="Dashboard" styleClass="label-title"/>
 
-    <HBox spacing="16">
-        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-            <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-            <Label fx:id="lblStudioCount" text="0" styleClass="card-number"/>
-            <Label text="Studio Aktif" styleClass="card-label"/>
-        </VBox>
-        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-            <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-            <Label fx:id="lblBookingTodayCount" text="0" styleClass="card-number"/>
-            <Label text="Booking Hari Ini" styleClass="card-label"/>
-        </VBox>
-        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-            <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-            <Label fx:id="lblOnBookingCount" text="0" styleClass="card-number"/>
-            <Label text="On Booking" styleClass="card-label"/>
-        </VBox>
-        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-            <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-            <Label fx:id="lblPendapatan" text="Rp 0" styleClass="card-number"/>
-            <Label text="Total Pendapatan" styleClass="card-label"/>
-        </VBox>
-    </HBox>
+    <VBox spacing="16">
+        <HBox spacing="16">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+                <Label fx:id="lblBookingTodayCount" text="0" styleClass="card-number"/>
+                <Label text="Booking Hari Ini" styleClass="card-label"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+                <Label fx:id="lblOnBookingCount" text="0" styleClass="card-number"/>
+                <Label text="On Booking" styleClass="card-label"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+                <Label fx:id="lblSelesaiCount" text="0" styleClass="card-number" style="-fx-text-fill: #10B981;"/>
+                <Label text="Selesai" styleClass="card-label"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+                <Label fx:id="lblDibatalkanCount" text="0" styleClass="card-number" style="-fx-text-fill: #EF4444;"/>
+                <Label text="Dibatalkan" styleClass="card-label"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="16">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+                <Label fx:id="lblStudioCount" text="0" styleClass="card-number"/>
+                <Label text="Studio Aktif" styleClass="card-label"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+                <Label fx:id="lblPendapatanHariIni" text="Rp 0" styleClass="card-number" style="-fx-text-fill: #2563EB;"/>
+                <Label text="Pendapatan Hari Ini" styleClass="card-label"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
+                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
+                <Label fx:id="lblPendapatan" text="Rp 0" styleClass="card-number"/>
+                <Label text="Total Pendapatan" styleClass="card-label"/>
+            </VBox>
+        </HBox>
+    </VBox>
 
     <VBox styleClass="section-card" spacing="16" VBox.vgrow="ALWAYS">
         <Label text="Booking Terbaru" styleClass="label-section"/>

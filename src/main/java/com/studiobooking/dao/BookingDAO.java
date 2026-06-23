@@ -38,6 +38,41 @@ public class BookingDAO {
         }
     }
 
+    /** Owner-scoped update: replaces all mutable fields, user_id must match. */
+    public void update(Booking booking) {
+        String sql = "UPDATE booking SET nama_customer=?, studio_id=?, tanggal=?, jam_mulai=?, " +
+                     "jam_selesai=?, durasi=?, total_biaya=?, status=? WHERE id=? AND user_id=?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, booking.getNamaCustomer());
+            stmt.setInt(2, booking.getStudio().getId());
+            stmt.setDate(3, Date.valueOf(booking.getTanggal()));
+            stmt.setTime(4, Time.valueOf(booking.getJamMulai()));
+            stmt.setTime(5, Time.valueOf(booking.getJamSelesai()));
+            stmt.setInt(6, booking.getDurasi());
+            stmt.setDouble(7, booking.getTotalBiaya());
+            stmt.setString(8, booking.getStatus());
+            stmt.setInt(9, booking.getId());
+            stmt.setInt(10, booking.getUser().getId());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new DataAccessException("Gagal mengupdate booking: " + e.getMessage(), e);
+        }
+    }
+
+    /** Owner-scoped delete: only removes booking when user_id matches. */
+    public void delete(int id, int userId) {
+        String sql = "DELETE FROM booking WHERE id = ? AND user_id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            stmt.setInt(2, userId);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new DataAccessException("Gagal menghapus booking: " + e.getMessage(), e);
+        }
+    }
+
     /** Owner-scoped status update: only modifies booking when user_id matches. */
     public void updateStatus(int id, String status, int userId) {
         String sql = "UPDATE booking SET status = ? WHERE id = ? AND user_id = ?";
@@ -97,6 +132,21 @@ public class BookingDAO {
                 stmt -> { stmt.setInt(1, userId); stmt.setString(2, status); });
     }
 
+    public double sumPendapatanByUserIdAndTanggal(int userId, LocalDate tanggal) {
+        String sql = "SELECT COALESCE(SUM(total_biaya), 0) FROM booking WHERE user_id = ? AND tanggal = ? AND status = 'Selesai'";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, userId);
+            stmt.setDate(2, Date.valueOf(tanggal));
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) return rs.getDouble(1);
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Gagal menghitung pendapatan hari ini: " + e.getMessage(), e);
+        }
+        return 0;
+    }
+
     public double sumPendapatanByUserId(int userId) {
         String sql = "SELECT COALESCE(SUM(total_biaya), 0) FROM booking WHERE user_id = ? AND status = 'Selesai'";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -145,6 +195,23 @@ public class BookingDAO {
             stmt.setInt(3, userId);
             stmt.setTime(4, Time.valueOf(jamSelesai));
             stmt.setTime(5, Time.valueOf(jamMulai));
+        }) > 0;
+    }
+
+    /** Same as hasOverlappingBooking but excludes a specific booking id (for edit). */
+    public boolean hasOverlappingBookingExclude(int studioId, LocalDate tanggal,
+                                                 LocalTime jamMulai, LocalTime jamSelesai,
+                                                 int userId, int excludeBookingId) {
+        String sql = "SELECT COUNT(*) FROM booking " +
+                     "WHERE studio_id = ? AND tanggal = ? AND status = 'On Booking' " +
+                     "AND user_id = ? AND jam_mulai < ? AND jam_selesai > ? AND id != ?";
+        return queryCount(sql, stmt -> {
+            stmt.setInt(1, studioId);
+            stmt.setDate(2, Date.valueOf(tanggal));
+            stmt.setInt(3, userId);
+            stmt.setTime(4, Time.valueOf(jamSelesai));
+            stmt.setTime(5, Time.valueOf(jamMulai));
+            stmt.setInt(6, excludeBookingId);
         }) > 0;
     }
 

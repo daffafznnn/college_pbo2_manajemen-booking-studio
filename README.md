@@ -71,48 +71,85 @@ Aplikasi menggunakan **Google OAuth2 Authorization Code + PKCE** (desktop flow).
 
 - **Login Google** — Klik "Sign in with Google", browser terbuka, selesai. Tidak ada register atau reset password.
 - **Multi-tenant** — Setiap akun Google punya data studio & booking sendiri. Beda akun = data terpisah.
-- **Dashboard** — Ringkasan studio aktif, booking hari ini, status on booking, dan total pendapatan.
-- **Kelola Studio** — Tambah, edit, hapus studio dengan validasi nama duplikat.
-- **Booking** — Buat booking dengan perhitungan biaya otomatis dan cek jadwal bentrok.
+- **Dashboard** — 7 kartu ringkasan (Booking Hari Ini, On Booking, Selesai, Dibatalkan, Studio Aktif, Pendapatan Hari Ini, Total Pendapatan) plus tabel 5 booking terbaru.
+- **Profil** — Klik nama user di sidebar untuk melihat info profil dari akun Google (nama, email, Google ID).
+- **Kelola Studio** — Tambah, edit, hapus studio dengan pencarian real-time dan validasi nama duplikat.
+- **Booking Studio** — Halaman terpadu yang mencakup:
+  - **Tabel Booking** — Daftar booking dengan kolom Customer, Studio, Tanggal, Jam, Durasi, Total Biaya, Status, dan Aksi.
+  - **Filter & Pencarian** — Filter tanggal, studio, status, dan pencarian nama customer secara real-time.
+  - **Tambah / Edit Booking** — Dialog popup dengan perhitungan biaya otomatis dan validasi overlap jadwal.
+  - **Ubah Status Inline** — ComboBox status langsung di tabel dengan dialog konfirmasi.
+  - **Hapus Booking** — Dialog konfirmasi dengan peringatan khusus jika booking masih aktif.
 - **Jadwal** — Lihat jadwal booking per studio dan per tanggal.
-- **Kelola Status** — Ubah status booking: On Booking → Selesai / Dibatalkan.
 
 ---
 
 ## Struktur Project
 
-```text
-src/main/java/com/studiobooking/
-├── Main.java
-├── auth/
-│   ├── GoogleOAuthService.java   ← orkestrasi flow OAuth2
-│   ├── LoopbackReceiver.java     ← server loopback 127.0.0.1
-│   ├── PkceUtil.java             ← PKCE S256 + state generator
-│   ├── GoogleProfile.java        ← DTO hasil login (record)
-│   ├── GoogleTokenResponse.java  ← DTO token dari Google
-│   └── GoogleUserInfo.java       ← DTO userinfo dari Google
-├── controller/
-│   ├── LoginController.java
-│   ├── DashboardController.java
-│   ├── StudioController.java
-│   ├── BookingController.java
-│   ├── JadwalController.java
-│   └── StatusController.java
-├── dao/
-│   ├── UserDAO.java    ← upsertByGoogleId (create or update)
-│   ├── StudioDAO.java  ← owner-scoped queries
-│   └── BookingDAO.java ← owner-scoped queries
-├── model/
-│   ├── User.java       ← id, googleId, email, fullName, pictureUrl
-│   ├── Studio.java
-│   └── Booking.java
-├── exception/
-│   ├── AuthenticationException.java
-│   └── DataAccessException.java
-└── util/
-    ├── EnvConfig.java
-    ├── DatabaseConnection.java
-    └── DialogHelper.java
+```
+project-root/
+├── .env
+├── .gitignore
+├── README.md
+├── pom.xml
+├── database/
+│   └── schema.sql
+└── src/
+    └── main/
+        ├── java/
+        │   ├── module-info.java
+        │   └── com/studiobooking/
+        │       ├── Main.java
+        │       ├── auth/
+        │       │   ├── GoogleOAuthService.java   ← orkestrasi flow OAuth2
+        │       │   ├── LoopbackReceiver.java     ← server loopback 127.0.0.1
+        │       │   ├── PkceUtil.java             ← PKCE S256 + state generator
+        │       │   ├── GoogleProfile.java        ← DTO hasil login (record)
+        │       │   ├── GoogleTokenResponse.java
+        │       │   └── GoogleUserInfo.java
+        │       ├── controller/
+        │       │   ├── LoginController.java
+        │       │   ├── DashboardController.java
+        │       │   ├── DashboardContentController.java
+        │       │   ├── StudioController.java
+        │       │   ├── BookingController.java
+        │       │   ├── JadwalController.java
+        │       │   └── ProfileController.java
+        │       ├── dao/
+        │       │   ├── UserDAO.java    ← upsertByGoogleId (create or update)
+        │       │   ├── StudioDAO.java  ← owner-scoped queries
+        │       │   └── BookingDAO.java ← owner-scoped queries
+        │       ├── model/
+        │       │   ├── User.java       ← id, googleId, email, fullName, pictureUrl
+        │       │   ├── Studio.java
+        │       │   └── Booking.java
+        │       ├── exception/
+        │       │   ├── AuthenticationException.java
+        │       │   └── DataAccessException.java
+        │       └── util/
+        │           ├── EnvConfig.java
+        │           ├── DatabaseConnection.java
+        │           └── DialogHelper.java
+        └── resources/
+            ├── fxml/
+            │   ├── login.fxml
+            │   ├── dashboard.fxml
+            │   ├── dashboard_content.fxml
+            │   ├── studio.fxml
+            │   ├── booking.fxml
+            │   └── jadwal.fxml
+            └── css/
+                └── style.css
 ```
 
 ---
+
+## Troubleshooting
+
+| Masalah | Solusi |
+| ------- | ------ |
+| Browser tidak terbuka saat login | Pastikan ada browser default di sistem |
+| "Login Gagal" setelah consent Google | Jalankan ulang `mysql -u root -p < database/schema.sql` (schema belum ter-migrasi) |
+| Error `CLIENT_ID` / `CLIENT_SECRET` | Pastikan file `.env` ada di root project dan sudah terisi |
+| Consent screen minta persetujuan berulang | Tambahkan email Anda ke **Test users** di OAuth consent screen |
+| Port loopback ditolak firewall | Tipe **Desktop app** di Google Console sudah mengizinkan `127.0.0.1` secara otomatis |
