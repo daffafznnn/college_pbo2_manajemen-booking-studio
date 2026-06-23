@@ -42,7 +42,11 @@ public class LoginController {
                 Main.showDashboard();
             } catch (Exception ex) {
                 setAuthInProgress(false);
-                DialogHelper.showWarning("Error", "Gagal membuka dashboard: " + ex.getMessage());
+                ex.printStackTrace();
+                Throwable root = ex;
+                while (root.getCause() != null) root = root.getCause();
+                DialogHelper.showWarning("Error",
+                        "Gagal membuka dashboard:\n" + root.getClass().getSimpleName() + ": " + root.getMessage());
             }
         });
 

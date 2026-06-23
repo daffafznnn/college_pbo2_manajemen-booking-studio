@@ -1,42 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.Group?>
 <?import javafx.geometry.Insets?>
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.studiobooking.controller.LoginController"
             fitToWidth="true" fitToHeight="true"
             hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
-            style="-fx-background-color: #F8F9FA;">
-    <StackPane>
-        <VBox alignment="CENTER" spacing="0" maxWidth="420" maxHeight="-Infinity">
+            style="-fx-background-color: #0B1426; -fx-background: #0B1426;">
 
-            <VBox alignment="CENTER" spacing="8">
-                <Label text="Studio Musik Booking"
-                       style="-fx-font-size: 26px; -fx-font-weight: 700; -fx-text-fill: #1E293B;"/>
-                <Label text="Masuk dengan akun Google Anda"
-                       styleClass="label-subheading"/>
+    <StackPane minHeight="680"
+               style="-fx-background-color: linear-gradient(to bottom right, #0B1426 0%, #0F2150 50%, #0B1426 100%);">
+
+        <VBox alignment="CENTER" spacing="0" maxWidth="460">
+            <padding><Insets top="52" bottom="52" left="24" right="24"/></padding>
+
+            <!-- ── App Branding ── -->
+            <VBox alignment="CENTER" spacing="16">
+
+                <!-- Logo badge -->
+                <StackPane prefWidth="80" prefHeight="80" maxWidth="80"
+                           style="-fx-background-color: linear-gradient(to bottom right, #3B82F6, #1D4ED8);
+                                  -fx-background-radius: 22;
+                                  -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.6), 24, 0, 0, 6);">
+                    <SVGPath style="-fx-fill: white; -fx-scale-x: 1.5; -fx-scale-y: 1.5;"
+                             content="M12,1C7,1 3,5 3,10V17A3,3 0 0,0 6,20H9V12H5V10A7,7 0 0,1 12,3A7,7 0 0,1 19,10V12H15V20H18A3,3 0 0,0 21,17V10C21,5 17,1 12,1Z"/>
+                </StackPane>
+
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Studio Musik"
+                           style="-fx-font-size: 32px; -fx-font-weight: 800; -fx-text-fill: #FFFFFF;"/>
+                    <Label text="BOOKING SYSTEM"
+                           style="-fx-font-size: 10.5px; -fx-font-weight: 700; -fx-text-fill: rgba(148,163,184,0.75);
+                                  -fx-letter-spacing: 3;"/>
+                </VBox>
             </VBox>
 
-            <VBox spacing="20" styleClass="auth-card" alignment="CENTER">
-                <VBox.margin><Insets top="24"/></VBox.margin>
+            <!-- ── Login Card ── -->
+            <VBox styleClass="auth-card" spacing="0">
+                <VBox.margin><Insets top="32"/></VBox.margin>
 
-                <Button fx:id="btnGoogleSignIn"
-                        text="Sign in with Google"
-                        styleClass="btn-primary"
-                        maxWidth="Infinity"
-                        onAction="#handleGoogleSignIn"/>
+                <!-- Heading -->
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="Selamat Datang Kembali"
+                           style="-fx-font-size: 21px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Label text="Masuk menggunakan akun Google Anda untuk melanjutkan"
+                           style="-fx-font-size: 13px; -fx-text-fill: #64748B;"
+                           wrapText="true" textAlignment="CENTER" maxWidth="310"/>
+                </VBox>
 
-                <ProgressIndicator fx:id="progressIndicator"
-                                   prefWidth="32" prefHeight="32"
-                                   visible="false" managed="false"/>
+                <!-- Divider -->
+                <Separator>
+                    <VBox.margin><Insets top="24" bottom="24"/></VBox.margin>
+                </Separator>
 
-                <Label fx:id="lblStatus" text=""
-                       styleClass="label-secondary"
-                       alignment="CENTER"
-                       visible="false" managed="false"
-                       wrapText="true"/>
+                <!-- Google Sign-In Button -->
+                <Button fx:id="btnGoogleSignIn" styleClass="btn-google"
+                        maxWidth="Infinity" onAction="#handleGoogleSignIn">
+                    <graphic>
+                        <HBox alignment="CENTER" spacing="12">
+                            <!-- Google G — 4-colour SVG -->
+                            <Group>
+                                <SVGPath style="-fx-fill: #4285F4;"
+                                         content="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <SVGPath style="-fx-fill: #34A853;"
+                                         content="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <SVGPath style="-fx-fill: #FBBC05;"
+                                         content="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <SVGPath style="-fx-fill: #EA4335;"
+                                         content="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </Group>
+                            <Label text="Masuk dengan Google"
+                                   style="-fx-font-size: 15px; -fx-font-weight: 600; -fx-text-fill: #3C4043;"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <!-- Progress indicator -->
+                <ProgressIndicator fx:id="progressIndicator" prefWidth="30" prefHeight="30"
+                                   visible="false" managed="false">
+                    <VBox.margin><Insets top="18"/></VBox.margin>
+                </ProgressIndicator>
+
+                <!-- Status label -->
+                <Label fx:id="lblStatus" text="" alignment="CENTER"
+                       wrapText="true" maxWidth="Infinity"
+                       style="-fx-font-size: 13px; -fx-text-fill: #64748B;"
+                       visible="false" managed="false">
+                    <VBox.margin><Insets top="12"/></VBox.margin>
+                </Label>
+
+                <!-- Security note -->
+                <HBox alignment="CENTER" spacing="7">
+                    <VBox.margin><Insets top="24"/></VBox.margin>
+                    <SVGPath style="-fx-fill: #CBD5E1; -fx-scale-x: 0.55; -fx-scale-y: 0.55;"
+                             content="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L19,8L10,17Z"/>
+                    <Label text="Terenkripsi · OAuth 2.0 + PKCE"
+                           style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;"/>
+                </HBox>
             </VBox>
+
+            <!-- Footer -->
+            <Label text="© 2026 Studio Musik Booking"
+                   style="-fx-font-size: 11px; -fx-text-fill: rgba(100,116,139,0.5);">
+                <VBox.margin><Insets top="28"/></VBox.margin>
+            </Label>
         </VBox>
     </StackPane>
 </ScrollPane>

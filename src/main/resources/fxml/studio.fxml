@@ -1,32 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.geometry.Insets?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.studiobooking.controller.StudioController"
-      spacing="20">
+      spacing="24">
     <padding><Insets bottom="8"/></padding>
 
-    <Label text="Kelola Data Studio" styleClass="label-title"/>
+    <!-- Page Header -->
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="16">
+        <StackPane prefWidth="42" prefHeight="42"
+                   style="-fx-background-color: #EDE9FE; -fx-background-radius: 10;">
+            <SVGPath style="-fx-fill: #7C3AED; -fx-scale-x: 0.82; -fx-scale-y: 0.82;"
+                     content="M9,3V13.55C8.41,13.21 7.73,13 7,13A4,4 0 0,0 3,17A4,4 0 0,0 7,21A4,4 0 0,0 11,17V7H15V3H9Z"/>
+        </StackPane>
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Kelola Studio" styleClass="label-title"/>
+            <Label text="Tambah dan kelola data studio Anda" styleClass="label-subheading"/>
+        </VBox>
+    </HBox>
 
+    <!-- Table Card -->
     <VBox styleClass="section-card" spacing="16" VBox.vgrow="ALWAYS">
-        <HBox spacing="16" alignment="CENTER_LEFT">
+        <HBox spacing="12" alignment="CENTER_LEFT">
             <Region HBox.hgrow="ALWAYS"/>
-            <TextField fx:id="txtSearch" promptText="Cari studio..." styleClass="search-field" onKeyReleased="#handleSearch"/>
-            <Button fx:id="btnTambah" text="+ Tambah" styleClass="btn-primary" onAction="#handleTambah"/>
+            <TextField fx:id="txtSearch" promptText="🔍  Cari nama studio..."
+                       styleClass="search-field" onKeyReleased="#handleSearch"/>
+            <Button fx:id="btnTambah" text="+ Tambah Studio"
+                    styleClass="btn-primary" onAction="#handleTambah"/>
         </HBox>
 
         <TableView fx:id="tblStudio" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="colNo" text="No" prefWidth="50" resizable="false"/>
-                <TableColumn fx:id="colNama" text="Nama Studio" prefWidth="180"/>
-                <TableColumn fx:id="colDeskripsi" text="Deskripsi" prefWidth="250"/>
-                <TableColumn fx:id="colTarif" text="Tarif per Jam" prefWidth="130"/>
-                <TableColumn fx:id="colAksi" text="Aksi" prefWidth="160" resizable="false"/>
+                <TableColumn fx:id="colNo"       text="No"           prefWidth="50"  resizable="false"/>
+                <TableColumn fx:id="colNama"     text="Nama Studio"  prefWidth="200"/>
+                <TableColumn fx:id="colDeskripsi" text="Deskripsi"   prefWidth="260"/>
+                <TableColumn fx:id="colTarif"    text="Tarif / Jam"  prefWidth="140"/>
+                <TableColumn fx:id="colAksi"     text="Aksi"         prefWidth="160" resizable="false"/>
             </columns>
             <placeholder>
-                <Label text="Belum ada data studio" styleClass="placeholder-label"/>
+                <Label text="Belum ada data studio — klik Tambah Studio untuk memulai"
+                       styleClass="placeholder-label"/>
             </placeholder>
         </TableView>
     </VBox>

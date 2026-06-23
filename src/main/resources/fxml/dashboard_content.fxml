@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.geometry.Insets?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
@@ -8,60 +9,144 @@
       spacing="24">
     <padding><Insets bottom="8"/></padding>
 
-    <Label text="Dashboard" styleClass="label-title"/>
-
-    <VBox spacing="16">
-        <HBox spacing="16">
-            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-                <Label fx:id="lblBookingTodayCount" text="0" styleClass="card-number"/>
-                <Label text="Booking Hari Ini" styleClass="card-label"/>
-            </VBox>
-            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-                <Label fx:id="lblOnBookingCount" text="0" styleClass="card-number"/>
-                <Label text="On Booking" styleClass="card-label"/>
-            </VBox>
-            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-                <Label fx:id="lblSelesaiCount" text="0" styleClass="card-number" style="-fx-text-fill: #10B981;"/>
-                <Label text="Selesai" styleClass="card-label"/>
-            </VBox>
-            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-                <Label fx:id="lblDibatalkanCount" text="0" styleClass="card-number" style="-fx-text-fill: #EF4444;"/>
-                <Label text="Dibatalkan" styleClass="card-label"/>
-            </VBox>
-        </HBox>
-        <HBox spacing="16">
-            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-                <Label fx:id="lblStudioCount" text="0" styleClass="card-number"/>
-                <Label text="Studio Aktif" styleClass="card-label"/>
-            </VBox>
-            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-                <Label fx:id="lblPendapatanHariIni" text="Rp 0" styleClass="card-number" style="-fx-text-fill: #2563EB;"/>
-                <Label text="Pendapatan Hari Ini" styleClass="card-label"/>
-            </VBox>
-            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="6">
-                <padding><Insets top="20" bottom="20" left="24" right="24"/></padding>
-                <Label fx:id="lblPendapatan" text="Rp 0" styleClass="card-number"/>
-                <Label text="Total Pendapatan" styleClass="card-label"/>
-            </VBox>
-        </HBox>
+    <!-- Page Header -->
+    <VBox styleClass="page-header" spacing="4">
+        <Label text="Dashboard" styleClass="label-title"/>
+        <Label text="Ringkasan aktivitas studio Anda hari ini" styleClass="label-subheading"/>
     </VBox>
 
+    <!-- ── Stat Cards Row 1 ── -->
+    <HBox spacing="16">
+        <!-- Booking Hari Ini -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="14">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="card-icon-box card-icon-blue">
+                    <SVGPath styleClass="card-icon-svg"
+                             content="M19,4H18V2H16V4H8V2H6V4H5C3.89,4 3,4.9 3,6V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V6A2,2 0 0,0 19,4M19,20H5V10H19V20M19,8H5V6H19V8Z"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label fx:id="lblBookingTodayCount" text="0" styleClass="card-number"/>
+                    <Label text="Booking Hari Ini" styleClass="card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- On Booking -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="14">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="card-icon-box card-icon-amber">
+                    <SVGPath styleClass="card-icon-svg"
+                             content="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label fx:id="lblOnBookingCount" text="0" styleClass="card-number"/>
+                    <Label text="On Booking" styleClass="card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Selesai -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="14">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="card-icon-box card-icon-green">
+                    <SVGPath styleClass="card-icon-svg"
+                             content="M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22C17.53,22 22,17.53 22,12C22,6.47 17.53,2 12,2M10,17L5,12L6.41,10.58L10,14.17L17.59,6.58L19,8L10,17Z"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label fx:id="lblSelesaiCount" text="0" styleClass="card-number"
+                           style="-fx-text-fill: #10B981;"/>
+                    <Label text="Selesai" styleClass="card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Dibatalkan -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="14">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="card-icon-box card-icon-red">
+                    <SVGPath styleClass="card-icon-svg"
+                             content="M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22C17.53,22 22,17.53 22,12C22,6.47 17.53,2 12,2M15.59,7L17,8.41L13.41,12L17,15.59L15.59,17L12,13.41L8.41,17L7,15.59L10.59,12L7,8.41L8.41,7L12,10.59L15.59,7Z"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label fx:id="lblDibatalkanCount" text="0" styleClass="card-number"
+                           style="-fx-text-fill: #EF4444;"/>
+                    <Label text="Dibatalkan" styleClass="card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- ── Stat Cards Row 2 ── -->
+    <HBox spacing="16">
+        <!-- Studio Aktif -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="14">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="card-icon-box card-icon-purple">
+                    <SVGPath styleClass="card-icon-svg"
+                             content="M9,3V13.55C8.41,13.21 7.73,13 7,13A4,4 0 0,0 3,17A4,4 0 0,0 7,21A4,4 0 0,0 11,17V7H15V3H9Z"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label fx:id="lblStudioCount" text="0" styleClass="card-number"/>
+                    <Label text="Studio Aktif" styleClass="card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Pendapatan Hari Ini -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="14">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="card-icon-box card-icon-indigo">
+                    <SVGPath styleClass="card-icon-svg"
+                             content="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label fx:id="lblPendapatanHariIni" text="Rp 0" styleClass="card-number"
+                           style="-fx-text-fill: #4F46E5; -fx-font-size: 22px;"/>
+                    <Label text="Pendapatan Hari Ini" styleClass="card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Total Pendapatan -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="14">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="card-icon-box card-icon-emerald">
+                    <SVGPath styleClass="card-icon-svg"
+                             content="M11.8,10.9C9.53,10.31 8.8,9.7 8.8,8.75C8.8,7.66 9.81,6.9 11.5,6.9C13.28,6.9 13.94,7.75 14,9H16.21C16.14,7.28 15.09,5.7 13,5.19V3H10V5.16C8.06,5.58 6.5,6.84 6.5,8.77C6.5,11.08 8.41,12.23 11.2,12.9C13.7,13.5 14.2,14.38 14.2,15.31C14.2,16 13.71,17.1 11.5,17.1C9.44,17.1 8.63,16.18 8.5,15H6.32C6.44,17.19 8.08,18.42 10,18.83V21H13V18.85C14.95,18.48 16.5,17.35 16.5,15.3C16.5,12.46 14.07,11.49 11.8,10.9Z"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label fx:id="lblPendapatan" text="Rp 0" styleClass="card-number"
+                           style="-fx-font-size: 22px;"/>
+                    <Label text="Total Pendapatan" styleClass="card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- ── Recent Bookings Table ── -->
     <VBox styleClass="section-card" spacing="16" VBox.vgrow="ALWAYS">
-        <Label text="Booking Terbaru" styleClass="label-section"/>
+        <HBox alignment="CENTER_LEFT">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Booking Terbaru" styleClass="label-section"/>
+                <Label text="5 transaksi terakhir" styleClass="label-muted"/>
+            </VBox>
+        </HBox>
+
         <TableView fx:id="tblBookingTerbaru" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="colNo" text="No" prefWidth="50" resizable="false"/>
-                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
-                <TableColumn fx:id="colStudio" text="Studio" prefWidth="120"/>
-                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="100"/>
-                <TableColumn fx:id="colJam" text="Jam" prefWidth="100"/>
-                <TableColumn fx:id="colStatus" text="Status" prefWidth="140" resizable="false"/>
+                <TableColumn fx:id="colNo"       text="No"      prefWidth="50"  resizable="false"/>
+                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="160"/>
+                <TableColumn fx:id="colStudio"   text="Studio"  prefWidth="130"/>
+                <TableColumn fx:id="colTanggal"  text="Tanggal" prefWidth="110"/>
+                <TableColumn fx:id="colJam"      text="Jam"     prefWidth="110"/>
+                <TableColumn fx:id="colStatus"   text="Status"  prefWidth="140" resizable="false"/>
             </columns>
             <placeholder>
                 <Label text="Belum ada data booking" styleClass="placeholder-label"/>
